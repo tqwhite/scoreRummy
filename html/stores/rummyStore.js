@@ -60,7 +60,7 @@ export const useRummyStore = defineStore('rummyStore', {
 					maxAge: 60 * 60 * 24 * 30, // 30 days
 					default: () => ({
 						version: 1,
-						players: ['TQ', 'Debbie'],
+						players: ['', ''],
 						gameList: []
 					})
 				});
@@ -77,7 +77,7 @@ export const useRummyStore = defineStore('rummyStore', {
 					console.warn('Invalid cookie structure, clearing:', data);
 					cookieRef.value = {
 						version: 1,
-						players: ['TQ', 'Debbie'],
+						players: ['', ''],
 						gameList: []
 					};
 					data = cookieRef.value;
@@ -134,16 +134,26 @@ export const useRummyStore = defineStore('rummyStore', {
 			location.reload();
 		},
 
-		clearHistoryReload() {
+		clearHistoryReload(keepNames = false) {
 			if (!cookieRef) {
 				throw new Error('Cookie not initialized! Cannot clear.');
 			}
-			cookieRef.value = {
-				version: 1,
-				players: [this.player1.name, this.player2.name],
-				gameList: []
-			};
-			console.log('History cleared');
+
+			if (keepNames) {
+				// Keep names, clear games
+				cookieRef.value = {
+					version: 1,
+					players: [this.player1.name, this.player2.name],
+					gameList: []
+				};
+				console.log('History cleared, names kept');
+			} else {
+				// Delete cookie entirely
+				if (import.meta.client) {
+					document.cookie = 'scoreRummyHistoryObject=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+				}
+				console.log('Cookie deleted');
+			}
 			location.reload();
 		},
 
@@ -161,6 +171,20 @@ export const useRummyStore = defineStore('rummyStore', {
 			this.player1.name = '';
 			this.player2.name = '';
 			console.log('History cleared (no reload)');
+		},
+
+		keepNamesOnly() {
+			if (!cookieRef) {
+				throw new Error('Cookie not initialized! Cannot clear.');
+			}
+			const freshData = {
+				version: 1,
+				players: [this.player1.name, this.player2.name],
+				gameList: []
+			};
+			cookieRef.value = freshData;
+			this.cookieData = freshData;
+			console.log('Kept names, cleared game history');
 		},
 
 		setCurrentView(stepName) {

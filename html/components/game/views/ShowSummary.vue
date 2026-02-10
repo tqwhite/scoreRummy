@@ -1,11 +1,12 @@
 <script setup>
-import { computed } from 'vue';
+import { ref, computed } from 'vue';
 import ShowScores from '@/components/game/ShowScores.vue';
 import showGameDetails from '@/components/game/showGameDetails.vue';
 import { useRummyStore } from '@/stores/rummyStore';
 import { storeToRefs } from 'pinia';
 
 const rummyStore = useRummyStore();
+const keepNamesOnClear = ref(true);
 
 // Use storeToRefs for reactive getter access
 const { currHandScore, currRoundScore, roundIsFinished } = storeToRefs(rummyStore);
@@ -91,14 +92,23 @@ const newGame = () => {
 				Quit Game. SAVE History.
 			</v-btn>
 
-			<v-btn
-				color="primary"
-				size="large"
-				class="small-button"
-				@click="rummyStore.clearHistoryReload()"
-			>
-				Quit Game. CLEAR History.
-			</v-btn>
+			<div class="clear-history-section">
+				<v-checkbox
+					v-model="keepNamesOnClear"
+					label="Keep Names"
+					density="compact"
+					hide-details
+					class="keep-names-checkbox"
+				/>
+				<v-btn
+					color="primary"
+					size="large"
+					class="small-button"
+					@click="rummyStore.clearHistoryReload(keepNamesOnClear)"
+				>
+					Quit Game. CLEAR History.
+				</v-btn>
+			</div>
 		</div>
 	</v-container>
 </template>
@@ -154,6 +164,17 @@ const newGame = () => {
 }
 
 .quit-save-container .small-button {
+	margin: 0;
+}
+
+.clear-history-section {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+}
+
+.keep-names-checkbox {
 	margin: 0;
 }
 </style>

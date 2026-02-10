@@ -22,14 +22,24 @@ const canStartGame = computed(() => {
 			<div class="history-message">
 				Previous scores found: {{ rummyStore.player1.name }}: {{ historyScore?.player1 || 0 }} / {{ rummyStore.player2.name }}: {{ historyScore?.player2 || 0 }}
 			</div>
-			<v-btn
-				color="error"
-				size="small"
-				variant="outlined"
-				@click="rummyStore.clearHistory()"
-			>
-				Ignore History
-			</v-btn>
+			<div class="history-buttons">
+				<v-btn
+					color="error"
+					size="small"
+					variant="outlined"
+					@click="rummyStore.clearHistory()"
+				>
+					Ignore History
+				</v-btn>
+				<v-btn
+					color="primary"
+					size="small"
+					variant="outlined"
+					@click="rummyStore.keepNamesOnly()"
+				>
+					Keep Names Only
+				</v-btn>
+			</div>
 		</div>
 
 		<div class="player-score-entry">
@@ -92,6 +102,11 @@ const canStartGame = computed(() => {
 	font-weight: bold;
 	font-size: 16pt;
 	text-align: center;
+}
+
+.history-buttons {
+	display: flex;
+	gap: 10px;
 }
 
 .annotation {
