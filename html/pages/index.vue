@@ -1,19 +1,22 @@
 <script setup>
-	import { useLoginStore } from '@/stores/loginStore';
-	const LoginStore = useLoginStore();
-	import { useRouter } from 'vue-router';
-	const router = useRouter();
+// Redirect to the game page immediately
+// Login/admin infrastructure kept but bypassed for now
+import { useRouter } from 'vue-router';
+import { onMounted } from 'vue';
 
-	if (router?.currentRoute.value.query.logout) {
-		LoginStore.logout();
-	}
+const router = useRouter();
+
+onMounted(() => {
+	router.push('/work');
+});
 </script>
 
 <template>
 	<v-app>
-		<generalNavSub />
 		<v-main>
-			<form_login />
+			<v-container class="d-flex justify-center align-center" style="min-height: 100vh;">
+				<v-progress-circular indeterminate color="primary" size="64" />
+			</v-container>
 		</v-main>
 	</v-app>
 </template>
