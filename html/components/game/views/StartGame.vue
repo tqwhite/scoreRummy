@@ -13,6 +13,12 @@ const hasHistory = computed(() => {
 const canStartGame = computed(() => {
 	return rummyStore.player1.name.trim() && rummyStore.player2.name.trim();
 });
+
+const startGameIfReady = () => {
+	if (canStartGame.value) {
+		rummyStore.setCurrentView('PlayGame');
+	}
+};
 </script>
 
 <template>
@@ -50,6 +56,7 @@ const canStartGame = computed(() => {
 					variant="outlined"
 					hide-details
 					class="player-input"
+					@keyup.enter="startGameIfReady"
 				/>
 			</div>
 			<div class="player-score-container">
@@ -59,6 +66,7 @@ const canStartGame = computed(() => {
 					variant="outlined"
 					hide-details
 					class="player-input"
+					@keyup.enter="startGameIfReady"
 				/>
 			</div>
 		</div>

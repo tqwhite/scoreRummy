@@ -18,6 +18,11 @@ const roundOver = computed(() => {
 	return currRoundScore.value?.player1?.roundOver || currRoundScore.value?.player2?.roundOver;
 });
 
+const redoLastHand = () => {
+	rummyStore.newDeal();
+	rummyStore.setCurrentView('PlayGame');
+};
+
 const newGame = () => {
 	if (roundIsFinished.value) {
 		rummyStore.rollRoundsPlayedToGameContainer();
@@ -53,7 +58,7 @@ const newGame = () => {
 				color="primary"
 				size="large"
 				class="small-button slightly-trans"
-				@click="rummyStore.setCurrentView('EnterScore')"
+				@click="redoLastHand"
 			>
 				Oops.<br>Change<br>Last Score
 			</v-btn>
@@ -76,7 +81,7 @@ const newGame = () => {
 				color="primary"
 				size="large"
 				class="small-button slightly-trans"
-				@click="rummyStore.setCurrentView('EnterScore')"
+				@click="redoLastHand"
 			>
 				Oops.<br>Change<br>Last Score
 			</v-btn>
@@ -161,6 +166,7 @@ const newGame = () => {
 	flex-wrap: wrap;
 	gap: 20px;
 	justify-content: center;
+	align-items: flex-end;
 }
 
 .quit-save-container .small-button {
